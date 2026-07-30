@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-v12_7c_offcenter_scene_level_curved_component_diffusion_wandb.py
+component_diffusion.py
 
 v12.7c: softened sampler with off-center and edge-biased placement.
 

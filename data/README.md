@@ -1,7 +1,8 @@
 # Data layout
 
-The image data, generated banks, and model checkpoints are intentionally not
-versioned. The data will be uploaded once the paper will be published. Arrange local data as follows:
+**Data availability:** The data used in this study will be made publicly
+available once the paper is published. It is intentionally not versioned in
+this repository at present. Once released, arrange the data as follows:
 
 ```text
 data/

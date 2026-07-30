@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-run_componentdiff_all_subsets_v12_7c.py
+train_diffusion_models.py
 
 Runner to train the v12.7c component-diffusion mask generator on multiple
 subset_* folders, with one or more seeds per subset.
@@ -17,7 +17,7 @@ Expected subset structure:
     ...
 
 This runner launches:
-  v12_7c_offcenter_scene_level_curved_component_diffusion_wandb.py
+  src/component_diffusion.py
 as a subprocess for each subset and seed.
 
 Output structure:
@@ -83,7 +83,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--subsets_root", type=str, required=True,
                     help="Folder that contains subset_001, subset_003, ... each with images/ and masks/")
-    ap.add_argument("--train_script", type=str, default="src/v12_7c_offcenter_scene_level_curved_component_diffusion_wandb.py",
+    ap.add_argument("--train_script", type=str, default="src/component_diffusion.py",
                     help="Path to the v12.7c training script")
     ap.add_argument("--out_dir", type=str, default="runs/v12_7c_componentdiff",
                     help="Base output dir. Per-subset and per-seed folders will be created inside this folder.")

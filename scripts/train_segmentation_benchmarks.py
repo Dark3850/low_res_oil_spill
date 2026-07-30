@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-run_seg_all_models_all_banks.py
+train_segmentation_benchmarks.py
 
 Launch segmentation training for all selected models across all synthetic banks,
 aggregate metrics, and save paper-ready plots.
@@ -25,8 +25,8 @@ data/
 
 Typical use
 -----------
-python run_seg_all_models_all_banks.py \
-  --train_script train_seg_synthetic_to_real.py \
+python scripts/train_segmentation_benchmarks.py \
+  --train_script src/segmentation_trainer.py \
   --synthetic_root data/synthetic_banks \
   --val_img_dir data/real_eval/val/images \
   --val_mask_dir data/real_eval/val/masks \
@@ -159,7 +159,7 @@ def plot_seed_dispersion(df_runs: pd.DataFrame, metric: str, out_path: Path, tit
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--train_script", type=str, default="src/train_seg_synthetic_to_real.py")
+    parser.add_argument("--train_script", type=str, default="src/segmentation_trainer.py")
     parser.add_argument("--synthetic_root", type=str, default="data/synthetic_banks")
     parser.add_argument("--val_img_dir", type=str, required=True)
     parser.add_argument("--val_mask_dir", type=str, required=True)

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-train_seg_synthetic_to_real_v2.py
+segmentation_trainer.py
 
 Train binary segmentation models on SYNTHETIC images only,
 validate on REAL images, optionally test on REAL images,

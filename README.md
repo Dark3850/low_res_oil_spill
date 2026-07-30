@@ -26,13 +26,13 @@ datasets, checkpoints, and large generated outputs are omitted.
 ```text
 .
 ├── src/
-│   ├── v12_7c_offcenter_scene_level_curved_component_diffusion_wandb.py
-│   ├── renderer_v2_synthetic_sar_generation.py
-│   └── train_seg_synthetic_to_real.py
+│   ├── component_diffusion.py
+│   ├── sar_renderer.py
+│   └── segmentation_trainer.py
 ├── scripts/
-│   ├── train_all_subsets.py
-│   ├── sample_all_subsets.py
-│   └── train_all_segmentation_models.py
+│   ├── train_diffusion_models.py
+│   ├── generate_spill_masks.py
+│   └── train_segmentation_benchmarks.py
 ├── plots/
 ├── data/
 ├── requirements.txt
@@ -73,8 +73,9 @@ the remaining requirements.
 
 ## Data
 
-The source dataset is not included. See [`data/README.md`](data/README.md) for
-the expected directory structure. The subset root must contain folders such as
+**Data availability:** The data used in this study will be made publicly
+available once the paper is published. Until then, see
+[data/README.md](data/README.md) for the expected directory structure. The subset root must contain folders such as
 `subset_001`, `subset_003`, and `subset_010`, each with paired `images/` and
 `masks/` directories.
 
@@ -88,7 +89,7 @@ The following smoke-test command trains one subset and disables Weights &
 Biases logging:
 
 ```bash
-python scripts/train_all_subsets.py \
+python scripts/train_diffusion_models.py \
   --subsets_root data/subsets \
   --only subset_010 \
   --epochs 10 \
@@ -100,7 +101,7 @@ For the full experiment, remove `--only`, use the paper-scale epoch count, and
 select the desired seeds:
 
 ```bash
-python scripts/train_all_subsets.py \
+python scripts/train_diffusion_models.py \
   --subsets_root data/subsets \
   --epochs 2000 \
   --seeds 0,1,2 \
@@ -112,7 +113,7 @@ Outputs are written under `runs/v12_7c_componentdiff/`.
 ### 2. Sample synthetic masks
 
 ```bash
-python scripts/sample_all_subsets.py \
+python scripts/generate_spill_masks.py \
   --checkpoints_root runs/v12_7c_componentdiff \
   --out_dir runs/v12_7c_generated_masks \
   --num_gen 1000 \
@@ -129,7 +130,7 @@ The renderer expects the generated masks after quality control in per-bank
 `kept_masks/` directories and a directory of clean SAR background patches:
 
 ```bash
-python src/renderer_v2_synthetic_sar_generation.py \
+python src/sar_renderer.py \
   --qc_mask_root runs/v12_7c_generated_masks_qc \
   --background_root data/clean_background \
   --out_root data/synthetic_banks \
@@ -144,7 +145,7 @@ CSV file recording generation metadata.
 Train all supported architectures across all synthetic banks:
 
 ```bash
-python scripts/train_all_segmentation_models.py \
+python scripts/train_segmentation_benchmarks.py \
   --synthetic_root data/synthetic_banks \
   --val_img_dir data/validation/images \
   --val_mask_dir data/validation/masks \
@@ -173,8 +174,10 @@ long experiments. Run `python <script> --help` for the complete option list.
   functional smoke test, not a reproduction of final results.
 - Weights & Biases is optional at runtime. Keep `--wandb_mode disabled`, or set
   a project/entity to enable experiment tracking.
-- Dataset redistribution terms, pretrained checkpoints, paper citation,
-  authorship, and license should be added before making the repository public.
+- The dataset download link and paper citation will be added when the paper is
+  published.
+- Authorship and license information should be finalized before the repository
+  is made public.
 
 ## License
 

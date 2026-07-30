@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-run_componentdiff_sampling_all_subsets_v12_7c.py
+generate_spill_masks.py
 
 Sampling runner for v12.7c mask generation across all subset_* folders.
 
@@ -89,7 +89,7 @@ def source_subset_for_target(target_subset: str, tiny_source_subset: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sample_script", type=str, default="src/v12_7c_offcenter_scene_level_curved_component_diffusion_wandb.py",
+    ap.add_argument("--sample_script", type=str, default="src/component_diffusion.py",
                     help="Path to the v12.7c script used in sample mode")
     ap.add_argument("--checkpoints_root", type=str, default="runs/v12_7c_componentdiff",
                     help="Root folder containing trained generator checkpoints")
