@@ -1,0 +1,9 @@
+numpy>=1.24
+pandas>=2.0
+Pillow>=10.0
+scipy>=1.10
+matplotlib>=3.7
+torch>=2.1
+torchvision>=0.16
+segmentation-models-pytorch>=0.3.3
+wandb>=0.16
